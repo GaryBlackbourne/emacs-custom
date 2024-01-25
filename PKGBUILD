@@ -106,7 +106,7 @@ package_emacs() {
   mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
 
   # fix user/root permissions on usr/share files
-  find "${pkgdir}"/usr/share/emacs/${pkgver} -exec chown root:root {} \;
+  chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
 }
 
 package_emacs-nox() {
@@ -137,7 +137,7 @@ package_emacs-nox() {
   mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
 
   # fix user/root permissions on usr/share files
-  find "${pkgdir}"/usr/share/emacs/${pkgver} -exec chown root:root {} \;
+  chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
 }
 
 package_emacs-wayland() {
@@ -153,5 +153,5 @@ package_emacs-wayland() {
   mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
 
   # fix user/root permissions on usr/share files
-  find "${pkgdir}"/usr/share/emacs/${pkgver} -exec chown root:root {} \;
+  chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
 }
