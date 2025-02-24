@@ -13,7 +13,6 @@ license=('GPL3')
 depends=(
   gmp
   gnutls
-  jansson
   lcms2
   libacl.so
   libasound.so
