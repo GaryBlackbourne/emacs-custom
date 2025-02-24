@@ -114,7 +114,6 @@ package_emacs-nox() {
     gmp
     gnutls
     hicolor-icon-theme
-    jansson
     lcms2
     libacl.so
     libdbus-1.so
