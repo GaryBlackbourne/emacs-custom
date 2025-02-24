@@ -117,6 +117,7 @@ package_emacs-nox() {
     lcms2
     libacl.so
     libdbus-1.so
+    libgccjit
     libgpm.so
     libncursesw.so
     libsystemd.so
