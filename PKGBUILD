@@ -61,35 +61,38 @@ prepare() {
 }
 
 build() {
-  local _confflags="--sysconfdir=/etc \
-    --prefix=/usr \
-    --libexecdir=/usr/lib \
-    --with-tree-sitter \
-    --localstatedir=/var \
-    --with-cairo \
-    --disable-build-details \
-    --with-harfbuzz \
-    --with-libsystemd \
-    --with-modules"
+  local _confflags=(
+    --sysconfdir=/etc
+    --prefix=/usr
+    --libexecdir=/usr/lib
+    --localstatedir=/var
+    --disable-build-details
+    --with-cairo
+    --with-harfbuzz
+    --with-libsystemd
+    --with-modules
+    --with-tree-sitter
+  )
 
   export ac_cv_lib_gif_EGifPutExtensionLast=yes
 
   cd ${pkgname}-${pkgver}
-  ./configure $_confflags \
-    --with-x-toolkit=gtk3
+  ./configure \
+    --with-x-toolkit=gtk3 \
+    "${_confflags[@]}"
   make
 
   cd ../${pkgbase}-${pkgver}-nox
   ./configure \
     --without-x \
     --without-sound \
-    $_confflags
+    "${_confflags[@]}"
   make
 
   cd ../${pkgbase}-${pkgver}-wayland
   ./configure \
     --with-pgtk \
-    $_confflags
+    "${_confflags[@]}"
   make bootstrap
 }
 
