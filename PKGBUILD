@@ -71,6 +71,7 @@ build() {
     --with-harfbuzz
     --with-libsystemd
     --with-modules
+    --with-native-compilation=aot
     --with-tree-sitter
   )
 
