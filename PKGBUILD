@@ -4,9 +4,9 @@
 # Contributor: Renchi Raju <renchi@green.tam.uiuc.edu>
 
 pkgbase=emacs
-pkgname=(emacs emacs-nox emacs-wayland)
+pkgname=(emacs)
 pkgver=30.2
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url='https://www.gnu.org/software/emacs/emacs.html'
 license=(GPL-3.0-or-later)
@@ -63,12 +63,9 @@ validpgpkeys=('17E90D521672C04631B1183EE78DAE0F3115E06B'  # Eli Zaretskii <eliz@
 
 prepare() {
   pushd ${pkgname}-${pkgver}
-  patch -Np1 < ../01_all_treesit-0.26.patch
-  patch -Np1 < ../02_all_ts-query-pred.patch
+  patch -Np1 < ../patches/01_all_treesit-0.26.patch
+  patch -Np1 < ../patches/02_all_ts-query-pred.patch
   popd
-
-  cp --reflink=auto -ar ${pkgname}-${pkgver} ${pkgbase}-${pkgver}-nox
-  cp --reflink=auto -ar ${pkgname}-${pkgver} ${pkgbase}-${pkgver}-wayland
 }
 
 build() {
@@ -78,88 +75,32 @@ build() {
     --libexecdir=/usr/lib
     --localstatedir=/var
     --disable-build-details
+    --without-compress-install
+    --with-native-compilation
+    --with-tree-sitter
+    --with-mailutils
+    --with-imagemagick
     --with-cairo
     --with-harfbuzz
     --with-libsystemd
     --with-modules
-    --with-native-compilation=aot
-    --with-tree-sitter
   )
 
   export ac_cv_lib_gif_EGifPutExtensionLast=yes
 
+  export CFLAGS='-O3 -freciprocal-math -frename-registers -funroll-loops -mtune=native -march=native -floop-parallelize-all -ftree-parallelize-loops'
+
   cd ${pkgname}-${pkgver}
-  ./configure \
-    --with-x-toolkit=gtk3 \
-    "${_confflags[@]}"
-  make
-
-  cd ../${pkgbase}-${pkgver}-nox
-  ./configure \
-    --without-x \
-    --without-sound \
-    "${_confflags[@]}"
-  make
-
-  cd ../${pkgbase}-${pkgver}-wayland
   ./configure \
     --with-pgtk \
     "${_confflags[@]}"
-  make bootstrap
+  make
 }
 
 package_emacs() {
   pkgdesc='The extensible, customizable, self-documenting real-time display editor'
-  replaces=(emacs-nativecomp)
 
   cd ${pkgname}-${pkgver}
-  make DESTDIR="${pkgdir}" install
-
-  # remove conflict with ctags package
-  mv "${pkgdir}"/usr/bin/{ctags,ctags.emacs}
-  mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
-
-  # fix user/root permissions on usr/share files
-  chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
-}
-
-package_emacs-nox() {
-  pkgdesc='The extensible, customizable, self-documenting real-time display editor without X11 support'
-  depends=(
-    gmp
-    gnutls
-    hicolor-icon-theme
-    lcms2
-    libacl.so
-    libdbus-1.so
-    libgccjit
-    libgpm.so
-    libncursesw.so
-    libsystemd.so
-    libtree-sitter.so
-    libxml2.so
-    zlib
-  )
-  provides=(emacs)
-  conflicts=(emacs)
-
-  cd ${pkgbase}-${pkgver}-nox
-  make DESTDIR="${pkgdir}" install
-
-  # remove conflict with ctags package
-  mv "${pkgdir}"/usr/bin/{ctags,ctags.emacs}
-  mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
-
-  # fix user/root permissions on usr/share files
-  chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
-}
-
-package_emacs-wayland() {
-  pkgdesc='The extensible, customizable, self-documenting real-time display editor with PGTK enabled'
-  provides=(emacs)
-  conflicts=(emacs)
-
-  cd ${pkgbase}-${pkgver}-wayland
   make DESTDIR="${pkgdir}" install
 
   # remove conflict with ctags package
