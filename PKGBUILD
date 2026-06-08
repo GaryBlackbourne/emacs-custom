@@ -41,7 +41,6 @@ depends=(
   libsystemd.so
   libtiff.so
   libtree-sitter.so
-  libwebp.so
   libwebpdemux.so
   libxfixes
   libxml2.so
