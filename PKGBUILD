@@ -3,6 +3,8 @@
 # Contributor: Jaroslav Lichtblau <svetlemodry@archlinux.org>
 # Contributor: Renchi Raju <renchi@green.tam.uiuc.edu>
 
+options=('!debug')
+
 pkgbase=emacs
 pkgname=(emacs)
 pkgver=30.2
@@ -103,7 +105,7 @@ package_emacs() {
 
   # remove conflict with ctags package
   mv "${pkgdir}"/usr/bin/{ctags,ctags.emacs}
-  mv "${pkgdir}"/usr/share/man/man1/{ctags.1.gz,ctags.emacs.1}
+  mv "${pkgdir}"/usr/share/man/man1/{ctags.1,ctags.emacs.1}
 
   # fix user/root permissions on usr/share files
   chown -R root:root "${pkgdir}/usr/share/emacs/${pkgver}"
